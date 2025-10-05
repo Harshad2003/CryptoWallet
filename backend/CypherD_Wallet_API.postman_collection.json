@@ -1,0 +1,799 @@
+{
+	"info": {
+		"_postman_id": "cypherd-wallet-api-collection",
+		"name": "CypherD Wallet API Collection",
+		"description": "Complete API collection for CypherD Mock Web3 Wallet backend testing",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "cypherd-wallet"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "User Signup",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"TestPassword123!\",\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/signup",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"signup"
+							]
+						},
+						"description": "Register a new user account"
+					},
+					"response": []
+				},
+				{
+					"name": "User Signin",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"TestPassword123!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/signin",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"signin"
+							]
+						},
+						"description": "Sign in with email and password"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"profile"
+							]
+						},
+						"description": "Get current user profile information"
+					},
+					"response": []
+				},
+				{
+					"name": "Update User Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"first_name\": \"John Updated\",\n  \"last_name\": \"Doe Updated\",\n  \"phone_number\": \"+1234567890\",\n  \"country\": \"United States\",\n  \"city\": \"New York\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"profile"
+							]
+						},
+						"description": "Update user profile information"
+					},
+					"response": []
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"current_password\": \"TestPassword123!\",\n  \"new_password\": \"NewPassword123!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/change-password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"change-password"
+							]
+						},
+						"description": "Change user password"
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{refresh_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/refresh",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"refresh"
+							]
+						},
+						"description": "Refresh access token"
+					},
+					"response": []
+				},
+				{
+					"name": "User Signout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/signout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"signout"
+							]
+						},
+						"description": "Sign out current user"
+					},
+					"response": []
+				}
+			],
+			"description": "Authentication endpoints for user management"
+		},
+		{
+			"name": "Wallet Management",
+			"item": [
+				{
+					"name": "Create New Wallet",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"wallet_name\": \"My Main Wallet\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/wallet/create",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"wallet",
+								"create"
+							]
+						},
+						"description": "Create a new wallet for the user"
+					},
+					"response": []
+				},
+				{
+					"name": "Import Existing Wallet",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"mnemonic\": \"abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about\",\n  \"wallet_name\": \"Imported Wallet\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/wallet/import",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"wallet",
+								"import"
+							]
+						},
+						"description": "Import an existing wallet using mnemonic phrase"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Wallet Balance",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/wallet/{{wallet_address}}/balance",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"wallet",
+								"{{wallet_address}}",
+								"balance"
+							]
+						},
+						"description": "Get balance for a specific wallet address"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Wallets",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/wallet/list",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"wallet",
+								"list"
+							]
+						},
+						"description": "Get all wallets for the current user"
+					},
+					"response": []
+				},
+				{
+					"name": "Set Primary Wallet",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"wallet_address\": \"{{wallet_address}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/wallet/set-primary",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"wallet",
+								"set-primary"
+							]
+						},
+						"description": "Set a wallet as the user's primary wallet"
+					},
+					"response": []
+				}
+			],
+			"description": "Wallet management endpoints"
+		},
+		{
+			"name": "Transfer Operations",
+			"item": [
+				{
+					"name": "Create Transfer Request (ETH)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"from_address\": \"{{wallet_address}}\",\n  \"to_address\": \"0x8ba1f109551bD432803012645Hac136c\",\n  \"amount\": 0.5,\n  \"currency\": \"ETH\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/transfer/request",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"transfer",
+								"request"
+							]
+						},
+						"description": "Create a transfer request for ETH amount"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Transfer Request (USD)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"from_address\": \"{{wallet_address}}\",\n  \"to_address\": \"0x8ba1f109551bD432803012645Hac136c\",\n  \"amount\": 1000,\n  \"currency\": \"USD\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/transfer/request",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"transfer",
+								"request"
+							]
+						},
+						"description": "Create a transfer request for USD amount"
+					},
+					"response": []
+				},
+				{
+					"name": "Execute Transfer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"from_address\": \"{{wallet_address}}\",\n  \"to_address\": \"0x8ba1f109551bD432803012645Hac136c\",\n  \"amount\": 0.5,\n  \"signature\": \"{{signature}}\",\n  \"message_hash\": \"{{message_hash}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/transfer/execute",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"transfer",
+								"execute"
+							]
+						},
+						"description": "Execute a signed transfer"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Transfer Quote",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"amount\": 1000,\n  \"currency\": \"USD\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/transfer/quote",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"transfer",
+								"quote"
+							]
+						},
+						"description": "Get ETH equivalent for USD amount"
+					},
+					"response": []
+				}
+			],
+			"description": "Transfer operation endpoints"
+		},
+		{
+			"name": "Transaction History",
+			"item": [
+				{
+					"name": "Get User Transactions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/transactions/{{wallet_address}}?limit=10&offset=0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"transactions",
+								"{{wallet_address}}"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						},
+						"description": "Get transaction history for a wallet address"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Transaction by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/transactions/id/{{transaction_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"transactions",
+								"id",
+								"{{transaction_id}}"
+							]
+						},
+						"description": "Get specific transaction details by ID"
+					},
+					"response": []
+				}
+			],
+			"description": "Transaction history endpoints"
+		},
+		{
+			"name": "Price & Market Data",
+			"item": [
+				{
+					"name": "Get ETH/USD Price",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/price/eth-usd",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"price",
+								"eth-usd"
+							]
+						},
+						"description": "Get current ETH/USD price"
+					},
+					"response": []
+				},
+				{
+					"name": "Convert USD to ETH",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"usd_amount\": 1000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/price/usd-to-eth",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"price",
+								"usd-to-eth"
+							]
+						},
+						"description": "Convert USD amount to ETH"
+					},
+					"response": []
+				},
+				{
+					"name": "Convert ETH to USD",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"eth_amount\": 1.5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/price/eth-to-usd",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"price",
+								"eth-to-usd"
+							]
+						},
+						"description": "Convert ETH amount to USD"
+					},
+					"response": []
+				}
+			],
+			"description": "Price and market data endpoints"
+		},
+		{
+			"name": "System & Health",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"health"
+							]
+						},
+						"description": "Check API health status"
+					},
+					"response": []
+				},
+				{
+					"name": "Get System Statistics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/stats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"stats"
+							]
+						},
+						"description": "Get system statistics"
+					},
+					"response": []
+				}
+			],
+			"description": "System health and statistics endpoints"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Auto-generate test data if needed",
+					"if (!pm.environment.get('wallet_address')) {",
+					"    pm.environment.set('wallet_address', '0x742d35Cc6634C0532925a3b8D4C9db96c728b0B4');",
+					"}",
+					"",
+					"if (!pm.environment.get('signature')) {",
+					"    pm.environment.set('signature', '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef12');",
+					"}",
+					"",
+					"if (!pm.environment.get('message_hash')) {",
+					"    pm.environment.set('message_hash', '0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890');",
+					"}"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Auto-extract tokens from responses",
+					"if (pm.response.json() && pm.response.json().access_token) {",
+					"    pm.environment.set('access_token', pm.response.json().access_token);",
+					"}",
+					"",
+					"if (pm.response.json() && pm.response.json().refresh_token) {",
+					"    pm.environment.set('refresh_token', pm.response.json().refresh_token);",
+					"}",
+					"",
+					"// Auto-extract wallet address",
+					"if (pm.response.json() && pm.response.json().address) {",
+					"    pm.environment.set('wallet_address', pm.response.json().address);",
+					"}",
+					"",
+					"// Basic response validation",
+					"pm.test('Status code is successful', function () {",
+					"    pm.expect(pm.response.code).to.be.oneOf([200, 201, 202]);",
+					"});",
+					"",
+					"pm.test('Response time is less than 5000ms', function () {",
+					"    pm.expect(pm.response.responseTime).to.be.below(5000);",
+					"});",
+					"",
+					"pm.test('Response has JSON body', function () {",
+					"    pm.response.to.be.json;",
+					"});"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5000",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "refresh_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "wallet_address",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "transaction_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "signature",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "message_hash",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
